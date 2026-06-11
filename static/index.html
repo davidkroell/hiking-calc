@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Hiking Calculator</title>
+
+    <script src="tailwind.js"></script>
+    <link href="daisyui.min.css" rel="stylesheet"/>
+</head>
+
+<body class="flex items-center justify-center min-h-screen">
+
+<div class="w-full bg-base-200 p-8 rounded-box max-w-md space-y-3">
+
+    <!-- INPUTS FIELDSET -->
+    <fieldset class="fieldset border-base-300 rounded-box border p-4">
+        <legend class="fieldset-legend ">Tour specification</legend>
+
+        <!-- Distance -->
+        <div>
+            <div class="label">
+                <span class="label-text">Distance</span>
+            </div>
+            <div class="join w-full">
+                <input id="distance_kilometers"
+                       type="number"
+                       class="input input-bordered join-item w-full validator"
+                       value="12"/>
+                <span class="join-item btn btn-disabled text-primary w-1/4">km</span>
+            </div>
+        </div>
+
+        <!-- Elevation -->
+        <div>
+            <div class="label">
+                <span class="label-text">Elevation gain</span>
+            </div>
+            <div class="join w-full">
+                <input id="elevation_gain"
+                       type="number"
+                       class="input input-bordered join-item w-full validator"
+                       value="800"/>
+                <span class="join-item btn btn-disabled text-primary w-1/4">m</span>
+            </div>
+        </div>
+
+    </fieldset>
+
+    <!-- SETTINGS FIELDSET -->
+    <fieldset class="fieldset border-base-300 rounded-box border p-4">
+        <legend class="fieldset-legend">Hiking speed</legend>
+
+        <!-- Break -->
+        <div>
+            <div class="label">
+                <span class="label-text">Minutes of break per hour</span>
+            </div>
+            <div class="join w-full">
+                <input id="break_minute_per_hour"
+                       type="number"
+                       class="input input-bordered join-item w-full"
+                       value="10"/>
+                <span class="join-item btn btn-disabled text-primary w-1/4">min/h</span>
+            </div>
+        </div>
+
+        <!-- Elev gain rate -->
+        <div>
+            <div class="label">
+                <span class="label-text">Elevation gain per hour</span>
+            </div>
+            <div class="join w-full">
+                <input id="elev_gain_meters_per_hour"
+                       type="number"
+                       class="input input-bordered join-item w-full"
+                       value="400"/>
+                <span class="join-item btn btn-disabled text-primary w-1/4">m/h</span>
+            </div>
+        </div>
+
+        <!-- Distance rate -->
+        <div>
+            <div class="label">
+                <span class="label-text">Distance per hour</span>
+            </div>
+            <div class="join w-full">
+                <input id="distance_km_per_hour"
+                       type="number"
+                       class="input input-bordered join-item w-full"
+                       value="4"/>
+                <span class="join-item btn btn-disabled text-primary w-1/4">km/h</span>
+            </div>
+        </div>
+
+    </fieldset>
+
+    <!-- OUTPUT -->
+    <fieldset class="fieldset border-base-300 rounded-box border p-4">
+        <legend class="fieldset-legend">Estimated time needed</legend>
+
+        <div class="space-y-3 flex w-full">
+            <div class="w-1/2 px-4">
+                <div class="text-sm opacity-70">Hiking time</div>
+                <div id="hiking_time" class="text-xl text-primary font-semibold">0</div>
+            </div>
+
+            <div class="w-1/2 px-4">
+                <div class="text-sm opacity-70">Total time</div>
+                <div id="total_time" class="text-xl text-primary font-semibold">0</div>
+            </div>
+        </div>
+
+    </fieldset>
+
+</div>
+
+<script src="wasm_exec.js"></script>
+<script>
+    const go = new Go();
+
+    WebAssembly.instantiateStreaming(fetch("main.wasm"), go.importObject)
+        .then(result => go.run(result.instance));
+</script>
+
+</body>
+</html>

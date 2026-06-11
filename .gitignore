@@ -1,0 +1,5 @@
+.idea/
+buildutils/
+public/
+
+*.wasm
